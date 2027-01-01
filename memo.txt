@@ -1,0 +1,35 @@
+# =========================================================
+# PROJECT: ECLIPSE 800 — 禁書メモ帳（4冊対応テンプレート）
+# =========================================================
+# 【対応タグ（4冊）】
+#   [銀フレ]   🟦 基礎詠唱（単語・基礎固め）
+#   [金フレ]   🟦 上級詠唱（単語・800点突破）
+#   [でる400]  🟩 基礎術式（文法・基礎演習）
+#   [でる1000] 🟩 実践術式（文法・実戦演習）
+#
+# 【著作権ルール（重要）】
+#   ※ 市販参考書の問題文・例文をそのまま丸写しせず、
+#      必ず自分でアレンジしたオリジナル例文・要約メモで記録してください。
+#
+# 【アプリ一括取込フォーマット（1行1問）】
+#   [タグ] Part | 問題文 | A / B / C / D | 正解(A-D) | 解説メモ
+#   ※ 簡易メモ（[タグ] メモ内容）でも管理できます。
+# =========================================================
+
+# --- 🟦 [銀フレ] 基礎詠唱（オリジナル例文サンプル 3問）---
+[銀フレ] Part 5 | All employees must _______ their identification badges when entering the research building. | display / decide / depend / delay | A | display（提示する・見せる）。IDバッジを提示するというビジネス定番フレーズ。
+[銀フレ] Part 5 | The marketing team will hold a brief meeting to _______ the launch date of the new calendar app. | confirm / collect / connect / contain | A | confirm（確認する・確定する）。日程・予約・予定を確定する文脈で超頻出。
+[銀フレ] Part 5 | Due to unexpected road repairs, the shuttle bus arrived twenty minutes _______ than planned. | later / lately / latest / late | A | 後ろに than があるため比較級 later が正解。lately（最近）との混同注意。
+
+# --- 🟦 [金フレ] 上級詠唱（記入例）---
+[金フレ] Part 5 | The board of directors will _______ the proposed merger during Friday's executive session. | deliberate / review / conclude / hesitate | B | 他動詞として目的語を直接取れるのは review（検討・精査する）。
+[金フレ] Part 5 | Customers who renew their membership before May 31 are _______ for a 20 percent discount. | capable / eligible / accessible / available | B | be eligible for 〜（〜の資格がある・対象となる）は800点必須コロケーション。
+
+# --- 🟩 [でる400] 基礎術式（オリジナル例文サンプル 3問）---
+[でる400] Part 5 | Ms. Takahashi checked the final invoice _______ before sending it to the accounting office. | care / careful / carefully / carefulness | C | 品詞の基本：動詞 checked を修飾できるのは副詞 carefully（注意深く）。
+[でる400] Part 5 | The graphic designer finished the brochure layout by _______ ahead of Friday's deadline. | she / her / hers / herself | D | 代名詞の基本：by + 再帰代名詞（by herself＝ひとりで・独力で）は基礎文法の定番。
+[でる400] Part 5 | Our local branch office _______ three new customer support representatives next Monday. | hired / will hire / has hired / hiring | B | 時制の基本：未来を表す next Monday があるため未来形 will hire を選ぶ。
+
+# --- 🟩 [でる1000] 実践術式（記入例）---
+[でる1000] Part 5 | _______ the heavy snowfall, all morning flights from Sapporo departed on schedule. | Although / Despite / Even though / Whereas | B | 後ろが名詞句なので前置詞 Despite。Although などの接続詞は後ろに SV が必要。
+[でる1000] Part 5 | Ms. Sato requested that every department head _______ the quarterly budget report by noon. | submits / submitted / submit / submitting | C | request + that 節は仮定法現在（動詞の原形 submit）。三人称単数でも -s は付けない。
