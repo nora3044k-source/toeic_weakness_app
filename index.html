@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#05070e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ECLIPSE 800">
+  <title>PROJECT: ECLIPSE 800 — 禁書攻略戦</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="app-logo" aria-hidden="true">◈</div>
+        <div>
+          <h1 class="app-title">PROJECT: ECLIPSE 800</h1>
+          <p class="app-subtitle">禁書攻略戦 — TOEIC 800</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="headerTimerPill" class="timer-pill hidden" type="button" title="計測中の魔導タイマーへ移動">
+          <span class="pulse-dot"></span>
+          <span id="headerTimerText">00:00</span>
+        </button>
+        <span id="headerStreakBadge" class="streak-badge" title="連続攻略日数">🔥 0日</span>
+      </div>
+    </header>
+
+    <!-- Main Tab Views -->
+    <main class="app-main">
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="view-home" class="tab-view active" aria-label="ホーム">
+        <!-- Boss HP Bar Card -->
+        <article class="card boss-card" id="homeBossCard">
+          <div id="bossDamageFloat" class="boss-damage-float hidden" aria-live="polite"></div>
+
+          <div class="boss-header">
+            <div class="boss-title-group">
+              <span class="boss-badge">TARGET BOSS</span>
+              <div>
+                <h2 class="boss-name">深淵の門番【THE 800】</h2>
+                <p class="boss-sub">討伐条件：累計 78時間（1日3時間 × 26日）</p>
+              </div>
+            </div>
+            <div class="rank-chip" id="homeRankChip">
+              <span class="rank-letter" id="homeRankLetter">E</span>
+              <span class="rank-lv" id="homeRankLv">RANK</span>
+            </div>
+          </div>
+
+          <div class="boss-hp-meta">
+            <span class="boss-hp-label">BOSS HP</span>
+            <span class="boss-hp-numbers" id="homeBossNumbers">残り 78.0時間 / 達成率 0.0%</span>
+          </div>
+
+          <div class="boss-hp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="homeBossTrack">
+            <div class="boss-hp-fill" id="homeBossFill" style="width: 100%;"></div>
+            <div class="boss-hp-shine"></div>
+          </div>
+
+          <div class="boss-footer">
+            <div class="boss-rank-detail">
+              <span class="rank-title" id="homeRankTitle">見習い観測者</span>
+              <span class="rank-score" id="homeRankScore">推定到達目安: 500〜580点</span>
+            </div>
+            <div class="boss-total-pill" id="homeTotalHours">累計 0.0h</div>
+          </div>
+          <p class="boss-next-milestone" id="homeNextMilestone">次の称号「蒼穹の解析者」まであと 15.0時間</p>
+        </article>
+
+        <!-- Today's 3-Hour Pace Card -->
+        <article class="card today-pace-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">✦ 本日の3時間攻略ゲージ</h2>
+              <p class="card-subtitle" id="homeTodayDateLabel"></p>
+            </div>
+            <div class="today-total-badge" id="homeTodayTotalBadge">0分 / 3時間</div>
+          </div>
+
+          <div class="pace-bar-wrapper">
+            <div class="stacked-bar-track" id="homeTodayBarTrack">
+              <div class="stacked-seg seg-vocab" id="homeSegVocab" style="width: 0%"></div>
+              <div class="stacked-seg seg-grammar" id="homeSegGrammar" style="width: 0%"></div>
+              <div class="stacked-seg seg-review" id="homeSegReview" style="width: 0%"></div>
+              <div class="goal-line-marker" id="homeGoalMarker" style="left: 100%">
+                <span class="goal-line-tag">3h目標</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="category-mini-grid">
+            <div class="cat-mini-card cat-vocab">
+              <div class="cat-mini-top">
+                <span class="cat-dot dot-vocab"></span>
+                <span class="cat-mini-name">詠唱</span>
+              </div>
+              <div class="cat-mini-sub">銀フレ・金フレ</div>
+              <div class="cat-mini-val" id="homeMiniVocab">0 / 60分</div>
+              <div class="cat-mini-bar"><div class="cat-mini-fill fill-vocab" id="homeMiniFillVocab" style="width: 0%"></div></div>
+            </div>
+            <div class="cat-mini-card cat-grammar">
+              <div class="cat-mini-top">
+                <span class="cat-dot dot-grammar"></span>
+                <span class="cat-mini-name">術式</span>
+              </div>
+              <div class="cat-mini-sub">でる400・1000</div>
+              <div class="cat-mini-val" id="homeMiniGrammar">0 / 60分</div>
+              <div class="cat-mini-bar"><div class="cat-mini-fill fill-grammar" id="homeMiniFillGrammar" style="width: 0%"></div></div>
+            </div>
+            <div class="cat-mini-card cat-review">
+              <div class="cat-mini-top">
+                <span class="cat-dot dot-review"></span>
+                <span class="cat-mini-name">刻印</span>
+              </div>
+              <div class="cat-mini-sub">復習・音読</div>
+              <div class="cat-mini-val" id="homeMiniReview">0 / 60分</div>
+              <div class="cat-mini-bar"><div class="cat-mini-fill fill-review" id="homeMiniFillReview" style="width: 0%"></div></div>
+            </div>
+          </div>
+
+          <div class="home-quick-actions">
+            <button type="button" class="btn btn-primary btn-block" data-goto="study">
+              ⏱️ 攻撃を記録（勉強時間）
+            </button>
+            <button type="button" class="btn btn-secondary btn-block" data-goto="weakness">
+              ⚔️ 弱点討伐（演習）
+            </button>
+          </div>
+        </article>
+
+        <!-- Quick Stats Summary Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">本日の解答数</span>
+            <strong class="kpi-value" id="homeTodayAnswers">0問</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">未封印の弱点</span>
+            <strong class="kpi-value" id="homeRemainingWeaknesses">0件</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">SEALED（掌握）</span>
+            <strong class="kpi-value text-emerald" id="homeMasteredWeaknesses">0件</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: STUDY TIME ==================== -->
+      <section id="view-study" class="tab-view" aria-label="勉強時間">
+        <!-- Compact Today Progress Strip -->
+        <article class="card compact-today-card">
+          <div class="compact-today-top">
+            <span class="compact-label">本日の与ダメージ</span>
+            <strong id="studyTodaySummary">0分 / 3時間 (0%)</strong>
+          </div>
+          <div class="stacked-bar-track compact-bar">
+            <div class="stacked-seg seg-vocab" id="studySegVocab" style="width: 0%"></div>
+            <div class="stacked-seg seg-grammar" id="studySegGrammar" style="width: 0%"></div>
+            <div class="stacked-seg seg-review" id="studySegReview" style="width: 0%"></div>
+            <div class="goal-line-marker" id="studyGoalMarker" style="left: 100%"></div>
+          </div>
+        </article>
+
+        <!-- Built-in Timer Card -->
+        <article class="card timer-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">⏱️ 魔導タイマー</h2>
+              <p class="card-subtitle">計測終了で【THE 800】へ自動ダメージ</p>
+            </div>
+            <span class="status-pill" id="timerStatusPill">STANDBY</span>
+          </div>
+
+          <div class="cat-selector" id="timerCatSelector" role="radiogroup" aria-label="タイマーカテゴリ選択">
+            <button type="button" class="cat-chip active" data-cat="vocab">
+              <span class="cat-swatch swatch-vocab"></span>
+              <span>詠唱</span>
+              <small>銀フレ・金フレ</small>
+            </button>
+            <button type="button" class="cat-chip" data-cat="grammar">
+              <span class="cat-swatch swatch-grammar"></span>
+              <span>術式</span>
+              <small>でる400・1000</small>
+            </button>
+            <button type="button" class="cat-chip" data-cat="review">
+              <span class="cat-swatch swatch-review"></span>
+              <span>刻印</span>
+              <small>復習・音読</small>
+            </button>
+          </div>
+
+          <div class="timer-display-box">
+            <div class="timer-digits" id="timerDisplay">00:00:00</div>
+            <div class="timer-hint" id="timerHint">術種を選んで「開始」をタップ</div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" id="btnTimerStartPause" class="btn btn-primary btn-lg">
+              ▶ 開始
+            </button>
+            <button type="button" id="btnTimerFinish" class="btn btn-success btn-lg" disabled>
+              ⚔️ 記録して攻撃
+            </button>
+          </div>
+          <div class="timer-secondary-row">
+            <input type="text" id="timerMemoInput" class="input-field input-sm" placeholder="戦果メモ（例：金フレ 1〜200、でる1000 Part5）" maxlength="80">
+            <button type="button" id="btnTimerReset" class="btn btn-ghost btn-sm" disabled>リセット</button>
+          </div>
+        </article>
+
+        <!-- Quick Manual Entry Card -->
+        <article class="card manual-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">✍️ クイック手入力</h2>
+              <p class="card-subtitle">紙の魔導書（参考書）・過去分を片手で即時記録</p>
+            </div>
+          </div>
+
+          <div class="cat-selector" id="manualCatSelector" role="radiogroup" aria-label="手入力カテゴリ選択">
+            <button type="button" class="cat-chip active" data-cat="vocab">
+              <span class="cat-swatch swatch-vocab"></span>
+              <span>詠唱</span>
+              <small>銀フレ・金フレ</small>
+            </button>
+            <button type="button" class="cat-chip" data-cat="grammar">
+              <span class="cat-swatch swatch-grammar"></span>
+              <span>術式</span>
+              <small>でる400・1000</small>
+            </button>
+            <button type="button" class="cat-chip" data-cat="review">
+              <span class="cat-swatch swatch-review"></span>
+              <span>刻印</span>
+              <small>復習・音読</small>
+            </button>
+          </div>
+
+          <div class="date-row">
+            <label for="manualDateInput" class="field-label">日付</label>
+            <div class="date-controls">
+              <input type="date" id="manualDateInput" class="input-field date-input">
+              <button type="button" class="btn btn-chip" id="btnDateToday">今日</button>
+              <button type="button" class="btn btn-chip" id="btnDateYesterday">昨日</button>
+            </div>
+          </div>
+
+          <div class="quick-min-grid">
+            <button type="button" class="btn btn-quick-add" data-add-min="15">+15分</button>
+            <button type="button" class="btn btn-quick-add" data-add-min="30">+30分</button>
+            <button type="button" class="btn btn-quick-add" data-add-min="60">+60分</button>
+          </div>
+
+          <form id="manualCustomForm" class="custom-min-form">
+            <div class="custom-min-row">
+              <div class="number-input-wrap">
+                <input type="number" id="manualMinutesInput" class="input-field" min="1" max="720" placeholder="自由入力 (分)" inputmode="numeric" required>
+                <span class="unit-suffix">分</span>
+              </div>
+              <button type="submit" class="btn btn-primary">記録</button>
+            </div>
+            <input type="text" id="manualMemoInput" class="input-field input-sm" placeholder="メモ（任意：教材名やページなど）" maxlength="80">
+          </form>
+        </article>
+
+        <!-- Study Log History Card -->
+        <article class="card history-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">📜 攻略ログ（勉強履歴）</h2>
+              <p class="card-subtitle">過去日の変更・編集・削除が可能</p>
+            </div>
+            <select id="logFilterSelect" class="select-field select-sm" aria-label="履歴フィルター">
+              <option value="recent">直近30件</option>
+              <option value="today">今日のみ</option>
+              <option value="all">すべて</option>
+            </select>
+          </div>
+
+          <div id="studyLogList" class="study-log-list"></div>
+        </article>
+      </section>
+
+      <!-- ==================== TAB 3: WEAKNESS DRILL ==================== -->
+      <section id="view-weakness" class="tab-view" aria-label="弱点演習">
+        <!-- Drill Card -->
+        <article class="card drill-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">⚔️ 弱点討伐戦</h2>
+              <p class="card-subtitle">3回連続正解で「SEALED — 弱点を完全掌握」</p>
+            </div>
+            <div class="drill-header-right">
+              <span id="quizComboBadge" class="combo-badge hidden">0 COMBO</span>
+              <label for="importMemoInput" class="btn btn-secondary btn-sm file-btn" title="memo.txtから一括取込">
+                📄 取込
+                <input type="file" id="importMemoInput" accept=".txt,text/plain" hidden>
+              </label>
+              <button type="button" id="btnOpenAddWeakness" class="btn btn-primary btn-sm">＋ 登録</button>
+            </div>
+          </div>
+
+          <div class="quick-drill-row">
+            <button type="button" id="btnQuickMix5" class="btn btn-mix5 btn-block">
+              ⚡ サクッと5問（全4冊ミックス）
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <button type="button" class="filter-pill active" data-wfilter="active">未封印</button>
+            <button type="button" class="filter-pill pill-ginfre" data-wfilter="book:ginfre">銀フレ</button>
+            <button type="button" class="filter-pill pill-kinfre" data-wfilter="book:kinfre">金フレ</button>
+            <button type="button" class="filter-pill pill-deru400" data-wfilter="book:deru400">でる400</button>
+            <button type="button" class="filter-pill pill-deru1000" data-wfilter="book:deru1000">でる1000</button>
+            <button type="button" class="filter-pill" data-wfilter="review">🟪 刻印</button>
+            <button type="button" class="filter-pill" data-wfilter="all">すべて</button>
+            <button type="button" class="filter-pill" data-wfilter="mastered">SEALED</button>
+          </div>
+
+          <!-- Active Quiz Panel (Clean & High-Readability English UI) -->
+          <div id="quizContainer" class="quiz-box"></div>
+        </article>
+
+        <!-- Weakness List -->
+        <article class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">📖 禁書アーカイブ（弱点一覧）</h2>
+            <span class="muted-count" id="weaknessListCount">0件</span>
+          </div>
+          <div id="weaknessList" class="weakness-list"></div>
+        </article>
+      </section>
+
+      <!-- ==================== TAB 4: STATS & BACKUP ==================== -->
+      <section id="view-stats" class="tab-view" aria-label="経過・統計">
+        <!-- Boss Progress Summary in Stats -->
+        <article class="card stats-boss-summary">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">⚔️ 深淵の門番【THE 800】討伐状況</h2>
+              <p class="card-subtitle" id="statsBossDetail">残り 78.0時間 / 達成率 0.0%</p>
+            </div>
+            <div class="rank-chip small" id="statsRankChip">
+              <span class="rank-letter" id="statsRankLetter">E</span>
+              <span class="rank-lv" id="statsRankLv">RANK</span>
+            </div>
+          </div>
+          <div class="boss-hp-track compact">
+            <div class="boss-hp-fill" id="statsBossFill" style="width: 100%;"></div>
+          </div>
+          <div class="stats-cat-totals">
+            <div class="stats-cat-item">
+              <span class="cat-dot dot-vocab"></span>
+              <span>詠唱</span>
+              <strong id="statsTotalVocab">0.0h</strong>
+            </div>
+            <div class="stats-cat-item">
+              <span class="cat-dot dot-grammar"></span>
+              <span>術式</span>
+              <strong id="statsTotalGrammar">0.0h</strong>
+            </div>
+            <div class="stats-cat-item">
+              <span class="cat-dot dot-review"></span>
+              <span>刻印</span>
+              <strong id="statsTotalReview">0.0h</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4-Book Defeat Rate Gauges -->
+        <article class="card book-stats-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">📚 4冊別 撃破率ゲージ</h2>
+              <p class="card-subtitle">参考書ごとの弱点掌握進捗（タップで該当書へ出撃）</p>
+            </div>
+            <span class="muted-count" id="statsBooksSummary">0 / 0 撃破</span>
+          </div>
+          <div id="bookProgressGrid" class="book-progress-grid"></div>
+        </article>
+
+        <!-- 14-Day Stacked Bar Chart -->
+        <article class="card chart-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">📊 直近14日間の戦果グラフ</h2>
+              <p class="card-subtitle">3色積み上げ ＋ 1日3時間の目標ライン</p>
+            </div>
+            <span class="chart-avg-badge" id="chart14Avg">平均 0.0h/日</span>
+          </div>
+
+          <div class="chart-legend">
+            <span><i class="cat-dot dot-vocab"></i>詠唱（単語）</span>
+            <span><i class="cat-dot dot-grammar"></i>術式（文法）</span>
+            <span><i class="cat-dot dot-review"></i>刻印（復習）</span>
+            <span class="legend-goal-line"><i></i>3h目標</span>
+          </div>
+
+          <div id="barChartContainer" class="bar-chart-container"></div>
+          <div id="barChartDetail" class="chart-detail-banner">棒をタップすると日別の内訳を表示します</div>
+        </article>
+
+        <!-- Learning Heatmap with Toggle -->
+        <article class="card heatmap-card">
+          <div class="card-header-row wrap-row">
+            <div>
+              <h2 class="card-title">✦ 観測ヒートマップ</h2>
+              <p class="card-subtitle">直近12週間の魔力軌跡</p>
+            </div>
+            <div class="segmented-toggle" id="heatmapModeToggle" role="tablist" aria-label="ヒートマップ表示切替">
+              <button type="button" class="seg-btn active" data-mode="study" role="tab" aria-selected="true">⏱️ 勉強時間</button>
+              <button type="button" class="seg-btn" data-mode="answers" role="tab" aria-selected="false">📝 回答数</button>
+            </div>
+          </div>
+
+          <div class="heatmap-scroll">
+            <div id="heatmapGrid" class="heatmap-grid"></div>
+          </div>
+
+          <div class="heatmap-footer">
+            <div id="heatmapDetail" class="heatmap-detail-text">マスをタップして詳細を表示</div>
+            <div class="heatmap-legend" id="heatmapLegend">
+              <span>少</span>
+              <i class="hm-lv-0"></i>
+              <i class="hm-lv-1"></i>
+              <i class="hm-lv-2"></i>
+              <i class="hm-lv-3"></i>
+              <i class="hm-lv-4"></i>
+              <span>多</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Backup & Data Management -->
+        <article class="card backup-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">💾 魔導書バックアップ（JSON）</h2>
+              <p class="card-subtitle">弱点データ・回答履歴・勉強時間ログを一括保存/復元</p>
+            </div>
+          </div>
+
+          <div class="backup-btn-grid">
+            <button type="button" id="btnExportJson" class="btn btn-primary">
+              ⬇ JSON書き出し
+            </button>
+            <label for="importJsonInput" class="btn btn-secondary file-btn">
+              ⬆ JSON読み込み
+              <input type="file" id="importJsonInput" accept=".json,application/json" hidden>
+            </label>
+          </div>
+
+          <div class="backup-sub-actions">
+            <button type="button" id="btnCopyJson" class="btn btn-ghost btn-sm">📋 JSONをコピー</button>
+            <button type="button" id="btnLoadDemo" class="btn btn-ghost btn-sm">✨ デモデータ投入</button>
+            <button type="button" id="btnResetAll" class="btn btn-danger-ghost btn-sm">🗑 データ初期化</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Thumb-friendly for mobile) -->
+    <nav class="bottom-nav" aria-label="メインナビゲーション">
+      <button type="button" class="nav-item active" data-tab="home">
+        <span class="nav-icon">◈</span>
+        <span class="nav-label">ホーム</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="study">
+        <span class="nav-icon">⏱️</span>
+        <span class="nav-label">勉強時間</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="weakness">
+        <span class="nav-icon">⚔️</span>
+        <span class="nav-label">弱点演習</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="stats">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">経過・統計</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Edit Study Log -->
+  <div id="editLogModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editLogTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="editLogTitle">攻略ログを編集</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="editLogModal" aria-label="閉じる">✕</button>
+      </div>
+      <form id="editLogForm" class="modal-form">
+        <input type="hidden" id="editLogId">
+        <label class="form-group">
+          <span>日付</span>
+          <input type="date" id="editLogDate" class="input-field" required>
+        </label>
+        <label class="form-group">
+          <span>カテゴリ</span>
+          <select id="editLogCategory" class="select-field" required>
+            <option value="vocab">🟦 詠唱（銀フレ・金フレ）</option>
+            <option value="grammar">🟩 術式（でる400・でる1000）</option>
+            <option value="review">🟪 刻印（復習・音読）</option>
+          </select>
+        </label>
+        <label class="form-group">
+          <span>時間（分）</span>
+          <input type="number" id="editLogMinutes" class="input-field" min="1" max="720" inputmode="numeric" required>
+        </label>
+        <label class="form-group">
+          <span>メモ</span>
+          <input type="text" id="editLogMemo" class="input-field" maxlength="80" placeholder="メモ（任意）">
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btnModalDeleteLog" class="btn btn-danger-ghost">削除</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-secondary" data-close-modal="editLogModal">キャンセル</button>
+            <button type="submit" class="btn btn-primary">保存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Weakness -->
+  <div id="addWeaknessModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="addWeaknessTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="addWeaknessTitle">弱点問題を禁書へ登録</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="addWeaknessModal" aria-label="閉じる">✕</button>
+      </div>
+      <form id="addWeaknessForm" class="modal-form">
+        <div class="form-row-2">
+          <label class="form-group">
+            <span>参考書タグ</span>
+            <select id="newWBook" class="select-field">
+              <option value="ginfre">銀フレ（基礎詠唱）</option>
+              <option value="kinfre">金フレ（上級詠唱）</option>
+              <option value="deru400">でる400（基礎術式）</option>
+              <option value="deru1000">でる1000（実践術式）</option>
+              <option value="other">刻印・その他復習</option>
+            </select>
+          </label>
+          <label class="form-group">
+            <span>Part</span>
+            <select id="newWPart" class="select-field">
+              <option value="Part 5">Part 5</option>
+              <option value="Part 6">Part 6</option>
+              <option value="Part 7">Part 7</option>
+              <option value="Part 2">Part 2</option>
+              <option value="Part 3/4">Part 3/4</option>
+            </select>
+          </label>
+        </div>
+        <label class="form-group">
+          <span>問題文 / オリジナル例文（丸写し不可）</span>
+          <textarea id="newWQuestion" class="input-field textarea-field" rows="3" placeholder="例：The committee will _______ the proposal next week." required></textarea>
+        </label>
+        <div class="form-row-2">
+          <label class="form-group">
+            <span>選択肢 A</span>
+            <input type="text" id="newWOptA" class="input-field" placeholder="選択肢A" required>
+          </label>
+          <label class="form-group">
+            <span>選択肢 B</span>
+            <input type="text" id="newWOptB" class="input-field" placeholder="選択肢B" required>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="form-group">
+            <span>選択肢 C</span>
+            <input type="text" id="newWOptC" class="input-field" placeholder="選択肢C" required>
+          </label>
+          <label class="form-group">
+            <span>選択肢 D</span>
+            <input type="text" id="newWOptD" class="input-field" placeholder="選択肢D" required>
+          </label>
+        </div>
+        <label class="form-group">
+          <span>正解</span>
+          <select id="newWAnswer" class="select-field">
+            <option value="0">A</option>
+            <option value="1">B</option>
+            <option value="2">C</option>
+            <option value="3">D</option>
+          </select>
+        </label>
+        <label class="form-group">
+          <span>解説・ポイント</span>
+          <textarea id="newWExplanation" class="input-field textarea-field" rows="2" placeholder="なぜその答えになるか、間違えたポイントなど"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="addWeaknessModal">キャンセル</button>
+          <button type="submit" class="btn btn-primary">登録する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
